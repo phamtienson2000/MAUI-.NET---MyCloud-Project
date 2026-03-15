@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             BackgroundColor="#f0f4f8"
+             Padding="20">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+
+            <!-- Section: Graph Parameters -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+
+                    <Label Text="Graph Configuration"
+                           FontAttributes="Bold" FontSize="18"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Required Azure Storage Connection"
+                           FontAttributes="Bold" FontSize="14" TextColor="DarkSlateGray" />
+
+                    <Entry x:Name="ConnectionStringEntry"
+                           Placeholder="Connection String"
+                           WidthRequest="500" />
+
+                    <Label Text="Optional Graph Parameters"
+                           FontAttributes="Bold" FontSize="14" TextColor="DarkSlateGray" />
+
+                    <Entry x:Name="GraphNameEntry" Placeholder="Graph Name" WidthRequest="500" />
+                    <Entry x:Name="MaxCyclesEntry" Placeholder="Max Cycles" Keyboard="Numeric" WidthRequest="500" />
+                    <Entry x:Name="HighlightTouchEntry" Placeholder="Highlight Touch Column (start from 0)" Keyboard="Numeric" WidthRequest="500" />
+                    <Entry x:Name="XaxisTitleEntry" Placeholder="X Axis Title" WidthRequest="500" />
+                    <Entry x:Name="YaxisTitleEntry" Placeholder="Y Axis Title" WidthRequest="500" />
+                    <Entry x:Name="MinRangeEntry" Placeholder="Min Cell Range" Keyboard="Numeric" WidthRequest="500" />
+                    <Entry x:Name="MaxRangeEntry" Placeholder="Max Cell Range" Keyboard="Numeric" WidthRequest="500" />
+                    <Entry x:Name="SavedNameEntry" Placeholder="Saved Figure Name" WidthRequest="500" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Section: Manual Azure Config -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Label Text="Manual Azure Configuration"
+                           FontAttributes="Bold" FontSize="18"
+                           HorizontalOptions="Center" />
+
+                    <Entry x:Name="uploadContainerNameEntry"
+                           Placeholder="Upload Blob Container Name"
+                           WidthRequest="500" />
+                    <Entry x:Name="saveContainerNameEntry"
+                           Placeholder="Saved Blob Container Name"
+                           WidthRequest="500" />
+
+                    <Button Text="Upload Files"
+                            Clicked="OnUploadFilesClicked"
+                            WidthRequest="300"
+                            BackgroundColor="#007AFF" TextColor="White"
+                            CornerRadius="8" />
+
+                    <Button Text="Generate and Upload Output Files"
+                            Clicked="GenerateOutput"
+                            WidthRequest="350"
+                            BackgroundColor="#007AFF" TextColor="White"
+                            CornerRadius="8" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Section: Queue Message -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Label Text="Automatic Azure Queue Configuration"
+                           FontAttributes="Bold" FontSize="18"
+                           HorizontalOptions="Center" />
+
+                    <Editor x:Name="MessageEditor"
+                            Placeholder="Enter message to send to queue..."
+                            HeightRequest="100" WidthRequest="500" />
+
+                    <Entry x:Name="QueueNameEntry"
+                           Placeholder="Queue Name"
+                           WidthRequest="500" />
+
+                    <Button Text="Send Message to Queue"
+                            Clicked="OnSendMessageButtonClicked"
+                            WidthRequest="350"
+                            BackgroundColor="#28a745" TextColor="White"
+                            CornerRadius="8" />
+
+                    <Button Text="Start Listening"
+                            Clicked="OnStartListeningClicked"
+                            WidthRequest="250"
+                            BackgroundColor="#17a2b8" TextColor="White"
+                            CornerRadius="8" />
+
+                    <Button Text="Stop Listening"
+                            Clicked="OnStopListeningClicked"
+                            WidthRequest="250"
+                            BackgroundColor="#dc3545" TextColor="White"
+                            CornerRadius="8" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Section: Status -->
+            <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                <Label x:Name="StatusLabel"
+                       FontAttributes="Bold"
+                       FontSize="14"
+                       TextColor="DarkGreen" />
+                <Label Text="{Binding StatusMessage}"
+                       FontAttributes="Italic"
+                       FontSize="13"
+                       TextColor="DarkSlateGray" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
